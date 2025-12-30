@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shahin Aghasiyev — CV</title>
+  <meta name="description" content="Shahin Aghasiyev — Resume/CV" />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1b33; --muted:#a8b3cf; --text:#e9eeff;
+      --line: rgba(233,238,255,.12);
+      --accent:#6aa7ff; --accent2:#63f5c6;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+      --max: 980px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font: 14.5px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 10% 0%, rgba(106,167,255,.20), transparent 55%),
+        radial-gradient(900px 500px at 100% 20%, rgba(99,245,198,.12), transparent 55%),
+        linear-gradient(180deg, #081022, #070b15 60%, #050812);
+      padding: 28px 16px 60px;
+    }
+
+    a{color:inherit; text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max); margin:0 auto}
+    .topbar{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      margin-bottom: 18px;
+    }
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:10px 12px; border:1px solid var(--line); border-radius:999px;
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .dot{width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(106,167,255,.12);
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border:1px solid var(--line); border-radius:999px;
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+      cursor:pointer; color:var(--text);
+    }
+    .btn:active{transform: translateY(1px)}
+    .grid{
+      display:grid; gap: 16px;
+      grid-template-columns: 1.15fr .85fr;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: rgba(15,27,51,.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 18px;
+      backdrop-filter: blur(10px);
+    }
+    .header{
+      display:flex; gap:16px; align-items:center; justify-content:space-between;
+      margin-bottom: 14px;
+    }
+    .name{
+      font-size: 30px; line-height:1.2; margin: 0 0 6px;
+      letter-spacing: .2px;
+    }
+    .role{
+      margin:0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .avatar{
+      width:78px; height:78px; border-radius: 18px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(106,167,255,.25), rgba(99,245,198,.12)),
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.2), transparent 60%);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; letter-spacing:.5px;
+      color: rgba(233,238,255,.9);
+      user-select:none;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 12px;
+    }
+    .pill{
+      padding: 7px 10px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 12.8px;
+    }
+
+    h2{
+      font-size: 14px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(233,238,255,.85);
+      margin: 0 0 12px;
+    }
+    .section + .section{margin-top: 16px}
+    .item{padding: 12px 12px; border:1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02)}
+    .item + .item{margin-top: 10px}
+    .item h3{margin:0 0 4px; font-size: 15.5px}
+    .item .sub{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .item .sub span{opacity:.95}
+    ul{margin: 8px 0 0 18px; padding:0}
+    li{margin: 6px 0}
+    .tags{display:flex; flex-wrap:wrap; gap:8px}
+    .tag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-size: 12.5px;
+      color: rgba(233,238,255,.85);
+    }
+    .muted{color:var(--muted)}
+    .two-col{
+      display:grid; gap:10px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 500px){
+      .two-col{grid-template-columns:1fr}
+    }
+    .footer{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align:center;
+    }
+
+    /* Print / PDF */
+    @media print{
+      :root{ --bg:#fff; --card:#fff; --muted:#444; --text:#111; --line:#ddd; --shadow:none; }
+      body{ background:#fff; padding: 0; }
+      .btn, .topbar .badge{ display:none !important; }
+      .card{ box-shadow:none; background:#fff; }
+      a{ text-decoration:none; }
+      .wrap{ max-width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="badge" title="CV status">
+        <span class="dot"></span>
+        <span class="muted">Last updated:</span>
+        <strong>Dec 30, 2025</strong>
+      </div>
+
+      <button class="btn" onclick="window.print()" aria-label="Print CV as PDF">
+        🖨️ Print / PDF
+      </button>
+    </div>
+
+    <!-- HEADER -->
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1 class="name">Shahin Aghasiyev</h1>
+          <p class="role">Junior Backend Java Developer • Spring Boot • PostgreSQL</p>
+
+          <div class="meta">
+            <span class="pill">📍 Baku, Azerbaijan</span>
+            <span class="pill">📞 +994 70 998 65 58</span>
+            <span class="pill">✉️ shahin.agasiyev.az@gmail.com</span>
+            <span class="pill">🔗 github.com/shahin-agasiyev</span>
+            <span class="pill">🔗 linkedin.com/in/shahin-aghasiyev</span>
+          </div>
+        </div>
+
+        
+             <img class="avatar" src="profile_photo.jpg" alt="Profile photo" />
+      </div>
+
+      <div class="section">
+        <h2>Profile</h2>
+        <div class="item">
+          <p style="margin:0">
+            <!-- Write your summary here -->
+            Backend-focused Java developer building REST APIs with Spring Boot, working with SQL and Docker.
+            I aim to gain hands-on experience in real projects and deliver clean, maintainable services aligned with best practices.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid">
+      <!-- LEFT COLUMN -->
+      <div>
+
+        <div class="card section">
+          <h2>Experience</h2>
+
+          <div class="item">
+            <h3>Intern Java Developer — VTB Bank Azerbaijan (example)</h3>
+            <div class="sub">
+              <span>2024 • Baku</span> • <span>Java, Spring Boot, SQL</span>
+            </div>
+            <ul>
+              <li>Built REST endpoints with validation, exception handling, and structured logging.</li>
+              <li>Wrote PostgreSQL queries, applied basic indexing, and made small performance improvements.</li>
+              <li>Set up local environments using Docker (Compose, env vars, volumes).</li>
+            </ul>
+          </div>
+
+          <!-- Uncomment if you have another role -->
+          <!--
+          <div class="item">
+            <h3>Backend Developer — Company</h3>
+            <div class="sub"><span>2025</span> • <span>Remote</span></div>
+            <ul>
+              <li>...</li>
+            </ul>
+          </div>
+          -->
+        </div>
+
+        <div class="card section">
+          <h2>Projects</h2>
+
+          <div class="item">
+            <h3>Retail Store — Sales Analytics System</h3>
+            <div class="sub">
+              <span>Java 17</span> • <span>Spring Boot</span> • <span>PostgreSQL</span> • <span>Liquibase</span> • <span>Docker</span>
+            </div>
+            <ul>
+              <li>Designed domain models for sales, products, branches, and categories with CRUD + search (pagination/sorting).</li>
+              <li>Implemented Liquibase changelogs, entity mapping (One-to-Many, Many-to-Many), and DTO-based APIs.</li>
+              <li>Containerized the app with multi-stage Docker builds, non-root user, and Compose-based DB setup.</li>
+            </ul>
+            <div class="tags" style="margin-top:10px">
+              <span class="tag">REST API</span>
+              <span class="tag">JPA/Hibernate</span>
+              <span class="tag">Liquibase</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <h3>Library App — Catalog & Ratings</h3>
+            <div class="sub">
+              <span>Spring Data JPA</span> • <span>PostgreSQL</span> • <span>MapStruct</span>
+            </div>
+            <ul>
+              <li>Built models for books, authors, shelves, and ratings; added filtering/specifications.</li>
+              <li>Implemented DTO mapping, validation, and consistent error responses.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h2>Education</h2>
+
+          <div class="item">
+            <h3>BSc — Computer Engineering</h3>
+            <div class="sub"><span>Baku Engineering University</span> • <span>2020 – 2024</span></div>
+            <ul>
+              <li>Key coursework: Algorithms, Databases, OOP, Networks, and Software Engineering.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <h3>MSc — Applied Software Engineering (in progress)</h3>
+            <div class="sub"><span>Western Caspian University</span> • <span>2024 – Present</span></div>
+            <ul>
+              <li>Focused on applied software development, architecture, and project-based learning.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <h3>Ingress Academy — Java Foundation & Java SE</h3>
+            <div class="sub"><span>2023 – 2024</span> • <span>Certificates</span></div>
+            <ul>
+              <li>Core Java, Collections, OOP, SQL fundamentals, and hands-on assignments.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+
+        <div class="card section">
+          <h2>Skills</h2>
+
+          <div class="item">
+            <h3>Backend</h3>
+            <div class="tags">
+              <span class="tag">Java 17</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">Spring Data JPA</span>
+              <span class="tag">Hibernate</span>
+              <span class="tag">REST</span>
+              <span class="tag">Validation</span>
+              <span class="tag">Security basics</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <h3>Database & Tools</h3>
+            <div class="tags">
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Liquibase</span>
+              <span class="tag">Git</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Linux basics</span>
+              <span class="tag">Postman</span>
+              <span class="tag">Swagger</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <h3>Testing (basic)</h3>
+            <div class="tags">
+              <span class="tag">JUnit</span>
+              <span class="tag">Mockito</span>
+              <span class="tag">Testcontainers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h2>Languages</h2>
+          <div class="two-col">
+            <div class="item">
+              <h3>Azerbaijani</h3>
+              <div class="sub"><span>Native</span></div>
+            </div>
+            <div class="item">
+              <h3>English</h3>
+              <div class="sub"><span>A2</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h2>Additional</h2>
+          <div class="item">
+            <h3>Certificates / Courses</h3>
+            <ul>
+              <li>Ingress Academy — Java Foundation, Java SE</li>
+              <li>Docker / Spring Boot (if applicable)</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <h3>Interests</h3>
+            <ul>
+              <li>Fitness, backend engineering, and learning modern software practices</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">
+      © <span id="y"></span> Shahin Aghasiyev • CV (HTML)
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
